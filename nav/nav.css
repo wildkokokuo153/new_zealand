@@ -1,0 +1,66 @@
+/* ── Base reset & variables (global) ── */
+* { box-sizing: border-box; margin: 0; padding: 0 }
+
+:root {
+    --g: #0a7c5c; --gl: #e8f5f0; --gd: #065940;
+    --b: #1d6fa4; --bl: #e8f2fb;
+    --a: #d97706; --al: #fef3c7;
+    --r: #c0392b; --rl: #fdecea;
+    --gray: #6b7280; --gl2: #f3f4f6; --gll: #f9fafb;
+    --bd: #e5e7eb; --tx: #111827; --tx2: #6b7280;
+}
+
+body {
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    color: var(--tx);
+    background: #f9fafb;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden
+}
+
+/* ── Nav bar ── */
+nav {
+    background: #111;
+    border-bottom: 1px solid #333;
+    padding: 0 14px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+    z-index: 1000
+}
+
+.logo { font-weight: 700; font-size: 15px; color: #fff; white-space: nowrap }
+
+.chip {
+    padding: 4px 11px;
+    border: 1px solid #444;
+    border-radius: 20px;
+    background: #222;
+    cursor: pointer;
+    font-size: 12px;
+    color: #aaa;
+    transition: all .15s;
+    white-space: nowrap;
+    user-select: none
+}
+.chip:hover { border-color: var(--g); color: var(--g) }
+.chip.on { background: var(--gd); border-color: var(--g); color: #fff; font-weight: 600 }
+
+.fsel {
+    padding: 4px 9px;
+    border: 1px solid #444;
+    border-radius: 20px;
+    background: #222;
+    font-size: 12px;
+    color: #aaa;
+    cursor: pointer;
+    outline: none;
+    font-family: inherit
+}
+
+#res-count { font-size: 12px; color: #888; white-space: nowrap; margin-left: auto }

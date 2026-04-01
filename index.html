@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>NZ Great Walks</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <!-- styles per area -->
+    <link rel="stylesheet" href="nav/nav.css" />
+    <link rel="stylesheet" href="map/map.css" />
+    <link rel="stylesheet" href="elevation/elevation.css" />
+    <link rel="stylesheet" href="sidebar/sidebar.css" />
+    <link rel="stylesheet" href="overlays/overlays.css" />
+</head>
+
+<body>
+    <!-- ── Nav ── -->
+    <nav>
+        <div class="logo">🏔 NZ Great Walks</div>
+        <div class="chip on" onclick="setType(this,'all')">全部</div>
+        <div class="chip" onclick="setType(this,'walk')">🥾 步道</div>
+        <div class="chip" onclick="setType(this,'kayak')">🚣 獨木舟</div>
+        <select class="fsel" onchange="applyFilters()" id="fd">
+            <option value="">所有天數</option>
+            <option value="1">1–2 天</option>
+            <option value="3">3–4 天</option>
+            <option value="5">5 天以上</option>
+        </select>
+        <select class="fsel" onchange="applyFilters()" id="ff">
+            <option value="">所有難度</option>
+            <option value="easy">輕鬆</option>
+            <option value="moderate">中等</option>
+            <option value="hard">困難</option>
+        </select>
+        <span id="res-count">10 條路線</span>
+    </nav>
+
+    <!-- ── Main layout ── -->
+    <div id="app">
+        <!-- map/ -->
+        <div id="map-col">
+            <div id="leaflet-map"></div>
+            <div id="poi-legend">
+                <div>🏠 山屋</div>
+                <div>⛺ 營地</div>
+                <div>💧 水源</div>
+                <div>🏔 山頂</div>
+                <div>📸 景點</div>
+                <div>⚠️ 危險地帶</div>
+                <div>🚦 起/終點</div>
+            </div>
+            <!-- elevation/ -->
+            <div id="elev-wrap">
+                <canvas id="elev-canvas"></canvas>
+                <div id="scrub-line"></div>
+                <div id="scrub-head"></div>
+                <div id="scrub-tip"></div>
+            </div>
+        </div>
+
+        <!-- sidebar/ -->
+        <div id="right-col">
+            <div id="panel-stack">
+                <div id="list-panel"></div>
+                <div id="detail-panel">
+                    <div class="dv-hdr">
+                        <div class="dv-back" onclick="backToList()">← 返回所有路線</div>
+                        <div class="dv-name" id="dv-name"></div>
+                        <div class="dv-tags" id="dv-tags"></div>
+                        <div class="dv-stats">
+                            <div class="stat-box"><div class="stat-val" id="ds-dist"></div><div class="stat-lbl">總距離</div></div>
+                            <div class="stat-box"><div class="stat-val" id="ds-gain"></div><div class="stat-lbl">累積爬升</div></div>
+                            <div class="stat-box"><div class="stat-val" id="ds-days"></div><div class="stat-lbl">建議天數</div></div>
+                        </div>
+                        <div class="dv-actions" id="dv-actions"></div>
+                    </div>
+                    <div class="dv-tabs">
+                        <div class="dv-tab on" onclick="setTab('info')">路線資訊</div>
+                        <div class="dv-tab" onclick="setTab('report')">近期回報</div>
+                        <div class="dv-tab" onclick="setTab('gpx')">相關 GPX</div>
+                    </div>
+                    <div class="dv-content">
+                        <div class="tab-pane on" id="tp-info"></div>
+                        <div class="tab-pane" id="tp-report"></div>
+                        <div class="tab-pane" id="tp-gpx"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- overlays/ -->
+    <div id="disc-overlay">
+        <div style="background:#fff;border-radius:14px;width:460px;max-width:94vw;box-shadow:0 8px 40px rgba(0,0,0,.22);overflow:hidden">
+            <div style="padding:16px 18px 12px;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:8px">
+                <span style="font-size:20px">⚠️</span>
+                <span id="disc-title" style="font-size:15px;font-weight:700;flex:1"></span>
+            </div>
+            <div id="disc-body" style="padding:16px 18px;font-size:13px;line-height:1.75;color:var(--tx2);max-height:55vh;overflow-y:auto"></div>
+            <div style="padding:10px 18px 14px;display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--bd)">
+                <button class="btn" onclick="cancelDisclaimer()">取消</button>
+                <button class="btn btn-g" onclick="confirmDisclaimer()">我已閱讀，繼續</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="profile-overlay" onclick="closeProfile(event)">
+        <div id="profile-card">
+            <div class="ph-hdr">
+                <span class="ph-close" onclick="closeProfileDirect()">✕</span>
+                <div class="ph-av" id="pa-av"></div>
+                <div class="ph-name" id="pa-name"></div>
+                <div class="ph-bio" id="pa-bio"></div>
+                <div class="ph-stats" id="pa-stats"></div>
+            </div>
+            <div class="ph-sec"><button class="chat-btn">💬 傳送訊息</button></div>
+            <div class="ph-sec"><div class="ph-sec-t">公開回報</div><div id="pa-reports"></div></div>
+            <div class="ph-sec"><div class="ph-sec-t">上傳 GPX</div><div id="pa-gpx"></div></div>
+        </div>
+    </div>
+
+    <!-- scripts (load order matters) -->
+    <script src="data/data.js"></script>
+    <script src="map/map.js"></script>
+    <script src="elevation/elevation.js"></script>
+    <script src="sidebar/list.js"></script>
+    <script src="sidebar/detail.js"></script>
+    <script src="overlays/disclaimer.js"></script>
+    <script src="overlays/profile.js"></script>
+    <script src="nav/nav.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

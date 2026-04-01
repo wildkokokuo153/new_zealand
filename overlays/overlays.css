@@ -1,0 +1,59 @@
+/* ── User profile overlay ── */
+#profile-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.45);
+    z-index: 2000;
+    display: none; align-items: flex-start; justify-content: flex-end
+}
+#profile-overlay.open { display: flex }
+
+#profile-card {
+    background: #fff; width: 290px; height: 100%;
+    overflow-y: auto; box-shadow: -4px 0 20px rgba(0,0,0,.15)
+}
+.ph-hdr { padding: 16px 14px 12px; border-bottom: 1px solid var(--bd) }
+.ph-close { float: right; font-size: 16px; cursor: pointer; color: var(--gray) }
+.ph-close:hover { color: var(--tx) }
+.ph-av {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; margin-bottom: 7px
+}
+.ph-name { font-size: 15px; font-weight: 700; margin-bottom: 2px }
+.ph-bio { font-size: 12px; color: var(--gray); margin-bottom: 8px }
+.ph-stats { display: flex; gap: 12px }
+.ps { text-align: center }
+.ps-val { font-size: 14px; font-weight: 700 }
+.ps-lbl { font-size: 10px; color: var(--gray) }
+.ph-sec { padding: 10px 14px; border-bottom: 1px solid var(--bd) }
+.ph-sec-t {
+    font-size: 11px; font-weight: 700; color: var(--gray);
+    text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px
+}
+.pr-item {
+    display: flex; align-items: center; gap: 6px;
+    padding: 5px 0; border-bottom: 1px solid var(--bd); font-size: 12px
+}
+.pr-item:last-child { border-bottom: none }
+.pr-ic { font-size: 13px; width: 20px; text-align: center }
+.pr-body { flex: 1 }
+.pr-walk { font-weight: 600; font-size: 11px; color: var(--g) }
+.pr-date { font-size: 10px; color: var(--gray) }
+.pr-st { padding: 1px 5px; border-radius: 3px; font-size: 10px; font-weight: 600 }
+.chat-btn {
+    width: 100%; margin: 9px 0; padding: 7px;
+    background: var(--b); color: #fff; border: none;
+    border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer
+}
+
+/* ── Disclaimer modal ── */
+#disc-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,.5);
+    z-index: 3000;
+    display: none; align-items: center; justify-content: center
+}
+#disc-overlay.open { display: flex }
+#disc-body ul { padding-left: 18px; margin: 8px 0 }
+#disc-body li { margin-bottom: 4px }
+#disc-body p { margin-bottom: 6px }
